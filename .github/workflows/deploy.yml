@@ -29,15 +29,17 @@ jobs:
           node-version: 22
 
       - name: Instalar dependências
-        run: npm install
+        working-directory: petfinder
+        run: npm ci
 
       - name: Compilar Angular
+        working-directory: petfinder
         run: npm run build -- --base-href /PetFinder/
 
       - name: Preparar publicação
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/petfinder/browser
+          path: petfinder/dist/petfinder/browser
 
   deploy:
     runs-on: ubuntu-latest
